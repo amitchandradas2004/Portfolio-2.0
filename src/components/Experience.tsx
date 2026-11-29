@@ -1,7 +1,5 @@
 "use client";
 
-import { useMediaQuery } from "@/hooks/useMediaQuery";
-import { motion, type Variants } from "framer-motion";
 import {
   Briefcase,
   Building2,
@@ -106,60 +104,16 @@ const experienceData: ExperienceItem[] = [
   },
 ];
 
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.2,
-    },
-  },
-};
-
-const cardLeftVariants: Variants = {
-  hidden: (isDesktop?: boolean) => ({
-    opacity: 0,
-    x: isDesktop ? -40 : 0,
-    y: isDesktop ? 0 : -40,
-  }),
-  visible: {
-    opacity: 1,
-    x: 0,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
-  },
-};
-
-const cardRightVariants: Variants = {
-  hidden: (isDesktop?: boolean) => ({
-    opacity: 0,
-    x: isDesktop ? 40 : 0,
-    y: isDesktop ? 0 : -40,
-  }),
-  visible: {
-    opacity: 1,
-    x: 0,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
-  },
-};
-
 interface ExperienceCardProps {
   item: ExperienceItem;
-  isDesktop: boolean;
   align: "left" | "right";
 }
 
-function ExperienceCard({ item, isDesktop, align }: ExperienceCardProps) {
+function ExperienceCard({ item, align }: ExperienceCardProps) {
   const isRightAligned = align === "right";
 
   return (
-    <motion.div
-      custom={isDesktop}
-      variants={isRightAligned ? cardLeftVariants : cardRightVariants}
-      whileHover={{ y: -6, scale: 1.01 }}
-      className="group relative rounded-xl overflow-hidden backdrop-blur-2xl bg-white/40 dark:bg-slate-900/40 border border-white/60 dark:border-white/10 hover:border-sky-400/60 dark:hover:border-sky-400/50 shadow-[0_8px_32px_0_rgb(31_38_135/0.15)] dark:shadow-[0_8px_32px_0_rgb(0_0_0/0.5)] hover:shadow-[0_12px_40px_0_rgb(56_189_248/0.25)] transition-all duration-500 p-6 sm:p-8"
-    >
+    <div className="group relative rounded-xl overflow-hidden backdrop-blur-2xl bg-white/40 dark:bg-slate-900/40 border border-white/60 dark:border-white/10 hover:border-sky-400/60 dark:hover:border-sky-400/50 hover:-translate-y-1.5 hover:scale-[1.01] shadow-[0_8px_32px_0_rgb(31_38_135/0.15)] dark:shadow-[0_8px_32px_0_rgb(0_0_0/0.5)] hover:shadow-[0_12px_40px_0_rgb(56_189_248/0.25)] transition-all duration-300 ease-out p-6 sm:p-8">
       {/* Liquid Surface Light Reflection */}
       <div className="absolute -top-24 -left-24 w-48 h-48 bg-linear-to-br from-white/40 dark:from-sky-400/20 to-transparent rounded-full blur-xl pointer-events-none group-hover:scale-150 transition-transform duration-700" />
 
@@ -302,65 +256,40 @@ function ExperienceCard({ item, isDesktop, align }: ExperienceCardProps) {
           </div>
         )}
       </div>
-    </motion.div>
+    </div>
   );
 }
 
 export default function Experience() {
-  const isDesktop = useMediaQuery("(min-width: 1024px)");
-
   return (
     <section
       id="experience"
       className="scroll-mt-24 relative overflow-hidden bg-slate-100 dark:bg-[#020617] text-[#0F172A] dark:text-[#F8FAFC] py-20 sm:py-24 transition-colors duration-300 w-full"
     >
-      {/* BACKGROUND LIQUID LIGHT SOURCES (Provides Refraction for Glass) */}
+      {/* BACKGROUND LIQUID LIGHT SOURCES (Static to avoid continuous blur repaint cost) */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden -z-10">
-        {/* High-Contrast Neon Cyan Orb */}
-        <div className="absolute top-10 left-1/4 w-87.5 sm:w-125 h-87.5 sm:h-125 bg-sky-400/35 dark:bg-cyan-500/30 blur-[90px] rounded-full animate-pulse" />
-
-        {/* Vibrant Purple/Indigo Liquid Orb */}
-        <div className="absolute bottom-10 right-1/4 w-100 sm:w-137.5 h-100 sm:h-137.5 bg-purple-500/30 dark:bg-indigo-600/30 blur-[100px] rounded-full animate-pulse" />
-
-        {/* Glass Mesh Grid Texture */}
+        <div className="absolute top-10 left-1/4 w-87.5 sm:w-125 h-87.5 sm:h-125 bg-sky-400/35 dark:bg-cyan-500/30 blur-[90px] rounded-full" />
+        <div className="absolute bottom-10 right-1/4 w-100 sm:w-137.5 h-100 sm:h-137.5 bg-purple-500/30 dark:bg-indigo-600/30 blur-[100px] rounded-full" />
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#38bdf818_1px,transparent_1px),linear-gradient(to_bottom,#38bdf818_1px,transparent_1px)] bg-size-[3rem_3rem] mask-[radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 w-full relative z-10">
         {/* SECTION HEADER */}
         <div className="text-center max-w-3xl mx-auto mb-16 lg:mb-20">
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/40 dark:bg-slate-900/50 border border-white/60 dark:border-white/10 backdrop-blur-xl text-sky-600 dark:text-[#38BDF8] text-xs sm:text-sm font-semibold tracking-wider uppercase mb-4 shadow-lg shadow-sky-500/10"
-          >
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/40 dark:bg-slate-900/50 border border-white/60 dark:border-white/10 backdrop-blur-xl text-sky-600 dark:text-[#38BDF8] text-xs sm:text-sm font-semibold tracking-wider uppercase mb-4 shadow-lg shadow-sky-500/10">
             <Briefcase className="w-4 h-4 text-sky-500 dark:text-[#38BDF8]" />
             <span>Work &amp; Practical Growth</span>
-          </motion.div>
+          </div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight mb-4 leading-tight"
-          >
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight mb-4 leading-tight">
             <span className="bg-linear-to-r from-sky-400 via-blue-500 to-purple-500 bg-clip-text text-transparent">
               Experience
             </span>
-          </motion.h2>
+          </h2>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-base sm:text-lg text-slate-600 dark:text-slate-300 font-normal leading-relaxed"
-          >
+          <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 font-normal leading-relaxed">
             My development journey, projects, and practical experience.
-          </motion.p>
+          </p>
         </div>
 
         {/* TIMELINE CONTAINER */}
@@ -368,14 +297,7 @@ export default function Experience() {
           {/* Vertical Central Line */}
           <div className="absolute top-0 bottom-0 left-6 lg:left-1/2 lg:-translate-x-1/2 w-0.5 bg-linear-to-b from-sky-400 via-blue-500 to-purple-500 opacity-50 dark:opacity-70" />
 
-          <motion.div
-            variants={containerVariants}
-            custom={isDesktop}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }}
-            className="space-y-12 lg:space-y-16"
-          >
+          <div className="space-y-12 lg:space-y-16">
             {experienceData.map((item, index) => {
               const isEven = index % 2 === 0;
 
@@ -399,29 +321,17 @@ export default function Experience() {
 
                   {/* Left Side Container (For even items on desktop) */}
                   <div className="w-full lg:w-1/2 pl-14 lg:pl-0 lg:pr-12 lg:text-right">
-                    {isEven && (
-                      <ExperienceCard
-                        item={item}
-                        isDesktop={isDesktop}
-                        align="right"
-                      />
-                    )}
+                    {isEven && <ExperienceCard item={item} align="right" />}
                   </div>
 
                   {/* Right Side Container (For odd items on desktop) */}
                   <div className="w-full lg:w-1/2 pl-14 lg:pl-12 lg:text-left">
-                    {!isEven && (
-                      <ExperienceCard
-                        item={item}
-                        isDesktop={isDesktop}
-                        align="left"
-                      />
-                    )}
+                    {!isEven && <ExperienceCard item={item} align="left" />}
                   </div>
                 </div>
               );
             })}
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

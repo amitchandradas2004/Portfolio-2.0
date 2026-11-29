@@ -1,15 +1,13 @@
 "use client";
 
 import { LiquidGlassCard } from "@/components/ui/liquid-glass";
-import { useMediaQuery } from "@/hooks/useMediaQuery";
 import {
   renderAboutTechIcon,
   renderLearningIcon,
   renderStatIcon,
   renderTraitIcon,
 } from "@/lib/about-icons";
-import { AboutData, defaultAboutData } from "@/lib/about-types";
-import { motion, Variants } from "framer-motion";
+import { type AboutData, defaultAboutData } from "@/lib/about-types";
 import { User } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -21,20 +19,6 @@ interface ProjectsApiResponse {
   data?: unknown[];
   projects?: unknown[];
 }
-
-const rightCardVariants: Variants = {
-  hidden: (isDesktop?: boolean) => ({
-    opacity: 0,
-    x: isDesktop ? 40 : 0,
-    y: isDesktop ? 0 : -40,
-  }),
-  visible: {
-    opacity: 1,
-    x: 0,
-    y: 0,
-    transition: { duration: 0.7, delay: 0.2 },
-  },
-};
 
 function calcExperienceMonths(
   startDate?: string,
@@ -50,7 +34,6 @@ function calcExperienceMonths(
 }
 
 export default function About({ aboutData: propAboutData }: AboutProps) {
-  const isDesktop = useMediaQuery("(min-width: 1024px)");
   const [liveData, setLiveData] = useState<AboutData | null>(null);
   const [liveCommitCount, setLiveCommitCount] = useState<string>("1300+");
   const [liveProjectCount, setLiveProjectCount] = useState<string | null>(null);
@@ -207,10 +190,10 @@ export default function About({ aboutData: propAboutData }: AboutProps) {
       id="about"
       className="scroll-mt-24 relative overflow-hidden bg-slate-100 dark:bg-[#020617] text-[#0F172A] dark:text-[#F8FAFC] py-20 sm:py-24 transition-colors duration-300 w-full"
     >
-      {/* Background Liquid Light Orbs */}
+      {/* Background Liquid Light Orbs (static to avoid continuous blur repaint cost) */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden -z-10">
-        <div className="absolute top-10 left-10 w-87.5 sm:w-125 h-87.5 sm:h-125 bg-sky-400/35 dark:bg-cyan-500/30 blur-[90px] rounded-full animate-pulse" />
-        <div className="absolute bottom-10 right-10 w-100 sm:w-137.5 h-100 sm:h-137.5 bg-purple-500/30 dark:bg-indigo-600/30 blur-[100px] rounded-full animate-pulse" />
+        <div className="absolute top-10 left-10 w-87.5 sm:w-125 h-87.5 sm:h-125 bg-sky-400/35 dark:bg-cyan-500/30 blur-[90px] rounded-full" />
+        <div className="absolute bottom-10 right-10 w-100 sm:w-137.5 h-100 sm:h-137.5 bg-purple-500/30 dark:bg-indigo-600/30 blur-[100px] rounded-full" />
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#38bdf818_1px,transparent_1px),linear-gradient(to_bottom,#38bdf818_1px,transparent_1px)] bg-size-[3rem_3rem] mask-[radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
       </div>
 
@@ -219,39 +202,21 @@ export default function About({ aboutData: propAboutData }: AboutProps) {
           {/* LEFT COLUMN: Section Heading & Narrative */}
           <div className="w-full lg:w-[55%] flex flex-col items-center lg:items-start text-center lg:text-left">
             {/* Kicker Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-200/50 dark:bg-slate-900/50 border border-slate-300/40 dark:border-slate-800/60 backdrop-blur-xl text-sky-600 dark:text-[#38BDF8] text-xs sm:text-sm font-semibold tracking-wider uppercase mb-4 shadow-sm"
-            >
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-200/50 dark:bg-slate-900/50 border border-slate-300/40 dark:border-slate-800/60 backdrop-blur-xl text-sky-600 dark:text-[#38BDF8] text-xs sm:text-sm font-semibold tracking-wider uppercase mb-4 shadow-sm">
               <User className="w-4 h-4 text-sky-500 dark:text-[#38BDF8]" />
               <span>{data.badgeText || "About Me"}</span>
-            </motion.div>
+            </div>
 
             {/* Main Section Heading */}
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight mb-6 leading-tight"
-            >
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight mb-6 leading-tight">
               {data.title}{" "}
               <span className="bg-linear-to-r from-sky-400 via-blue-500 to-purple-500 bg-clip-text text-transparent">
                 {data.highlightedTitle}
               </span>
-            </motion.h2>
+            </h2>
 
             {/* Narrative Paragraphs */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="space-y-4 text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed font-normal mb-8"
-            >
+            <div className="space-y-4 text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed font-normal mb-8">
               {data.paragraph1 && (
                 <p className="whitespace-pre-line">{data.paragraph1}</p>
               )}
@@ -261,17 +226,11 @@ export default function About({ aboutData: propAboutData }: AboutProps) {
               {data.paragraph3 && (
                 <p className="whitespace-pre-line">{data.paragraph3}</p>
               )}
-            </motion.div>
+            </div>
 
             {/* Trait Highlight Cards */}
             {traits.length > 0 && (
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.3 }}
-                className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full"
-              >
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
                 {traits.map((trait) => (
                   <div
                     key={trait.id}
@@ -296,19 +255,12 @@ export default function About({ aboutData: propAboutData }: AboutProps) {
                     </div>
                   </div>
                 ))}
-              </motion.div>
+              </div>
             )}
           </div>
 
           {/* RIGHT COLUMN: Liquid Glass Information Card */}
-          <motion.div
-            custom={isDesktop}
-            variants={rightCardVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="w-full lg:w-[45%] flex flex-col justify-between"
-          >
+          <div className="w-full lg:w-[45%] flex flex-col justify-between">
             <LiquidGlassCard
               borderRadius="16px"
               blurIntensity="xl"
@@ -372,15 +324,12 @@ export default function About({ aboutData: propAboutData }: AboutProps) {
                         displayVal = stat.value;
                       }
                       return (
-                        <motion.div
+                        <div
                           key={stat.id}
-                          whileHover={{ y: -4, scale: 1.02 }}
-                          transition={{ duration: 0.2, ease: "easeOut" }}
-                          className="relative group/stat p-4 rounded-xl overflow-hidden bg-slate-200/40 dark:bg-slate-800/40 border border-slate-300/40 dark:border-slate-700/40 hover:border-sky-400/50 dark:hover:border-sky-400/40 backdrop-blur-md shadow-xs transition-all duration-300 cursor-default"
+                          className="relative group/stat p-4 rounded-xl overflow-hidden bg-slate-200/40 dark:bg-slate-800/40 border border-slate-300/40 dark:border-slate-700/40 hover:border-sky-400/50 dark:hover:border-sky-400/40 hover:-translate-y-1 hover:scale-[1.02] backdrop-blur-md shadow-xs transition-all duration-200 ease-out cursor-default"
                         >
                           <div
-                            className={`absolute inset-0 opacity-0 group-hover/stat:opacity-100 transition-opacity duration-300 bg-linear-to-br ${stat.color}`}
-                            style={{ opacity: 0.08 }}
+                            className={`absolute inset-0 opacity-0 group-hover/stat:opacity-10 transition-opacity duration-300 bg-linear-to-br ${stat.color}`}
                           />
                           <div className="flex items-start justify-between mb-2 relative z-10">
                             <span
@@ -398,7 +347,7 @@ export default function About({ aboutData: propAboutData }: AboutProps) {
                           <p className="text-[10.5px] text-slate-500 dark:text-slate-400 mt-0.5 relative z-10">
                             {stat.sub}
                           </p>
-                        </motion.div>
+                        </div>
                       );
                     })}
                   </div>
@@ -414,11 +363,9 @@ export default function About({ aboutData: propAboutData }: AboutProps) {
                       {currentTechs
                         .filter((t) => t.enabled !== false)
                         .map((tech) => (
-                          <motion.span
+                          <span
                             key={tech.id}
-                            whileHover={{ scale: 1.05, y: -1 }}
-                            transition={{ duration: 0.15 }}
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-200/40 dark:bg-slate-800/40 border border-slate-300/40 dark:border-slate-700/40 hover:border-sky-400/50 text-[11.5px] font-medium text-slate-700 dark:text-slate-200 backdrop-blur-md shadow-xs transition-all cursor-default"
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-200/40 dark:bg-slate-800/40 border border-slate-300/40 dark:border-slate-700/40 hover:border-sky-400/50 hover:-translate-y-0.5 hover:scale-105 text-[11.5px] font-medium text-slate-700 dark:text-slate-200 backdrop-blur-md shadow-xs transition-all duration-150 cursor-default"
                           >
                             <span className={tech.color}>
                               {renderAboutTechIcon(
@@ -427,7 +374,7 @@ export default function About({ aboutData: propAboutData }: AboutProps) {
                               )}
                             </span>
                             <span>{tech.name}</span>
-                          </motion.span>
+                          </span>
                         ))}
                     </div>
                   </div>
@@ -441,11 +388,9 @@ export default function About({ aboutData: propAboutData }: AboutProps) {
                     </p>
                     <div className="space-y-2">
                       {learningFocus.map((item) => (
-                        <motion.div
+                        <div
                           key={item.id}
-                          whileHover={{ x: 3 }}
-                          transition={{ duration: 0.15 }}
-                          className="flex items-center gap-3 p-3 rounded-xl bg-slate-200/40 dark:bg-slate-800/40 border border-slate-300/40 dark:border-slate-700/40 hover:border-sky-400/50 backdrop-blur-md shadow-xs transition-all"
+                          className="flex items-center gap-3 p-3 rounded-xl bg-slate-200/40 dark:bg-slate-800/40 border border-slate-300/40 dark:border-slate-700/40 hover:border-sky-400/50 hover:translate-x-1 backdrop-blur-md shadow-xs transition-all duration-150"
                         >
                           <div className="shrink-0 p-2 rounded-lg bg-sky-500/15 dark:bg-sky-400/15 text-sky-600 dark:text-sky-400">
                             {renderLearningIcon(item.iconKey, "w-4 h-4")}
@@ -458,14 +403,14 @@ export default function About({ aboutData: propAboutData }: AboutProps) {
                               {item.desc}
                             </p>
                           </div>
-                        </motion.div>
+                        </div>
                       ))}
                     </div>
                   </div>
                 )}
               </div>
             </LiquidGlassCard>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
