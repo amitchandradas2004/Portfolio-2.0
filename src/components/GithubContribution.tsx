@@ -1,7 +1,6 @@
 "use client";
 
 import { LiquidGlassCard } from "@/components/ui/liquid-glass";
-import { AnimatePresence, motion } from "framer-motion";
 import {
   AlertCircle,
   ExternalLink,
@@ -9,7 +8,13 @@ import {
   Loader2,
   RefreshCw,
 } from "lucide-react";
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { GitHubCalendar } from "react-github-calendar";
 import { FaGithub } from "react-icons/fa6";
 import { useTheme } from "./ThemeProvider";
@@ -110,7 +115,9 @@ export default function GithubContribution({
     setHasError(false);
 
     try {
-      const res = await fetch(`/api/github-stats?username=${encodeURIComponent(username)}`);
+      const res = await fetch(
+        `/api/github-stats?username=${encodeURIComponent(username)}`,
+      );
       if (res.ok) {
         const data = await res.json();
         if (data.success && data.days) {
@@ -177,9 +184,9 @@ export default function GithubContribution({
       id="github-contributions"
       className="scroll-mt-24 relative overflow-hidden bg-slate-100 dark:bg-[#020617] text-slate-900 dark:text-slate-100 py-20 sm:py-24 transition-colors duration-300 w-full"
     >
-      {/* Ambient Liquid Light Orbs */}
+      {/* Ambient Liquid Light Orbs (Static to avoid continuous blur repaint cost) */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden -z-10">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-150 sm:w-187.5 h-112.5 bg-sky-400/25 dark:bg-cyan-500/20 blur-[130px] rounded-full animate-pulse" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-150 sm:w-187.5 h-112.5 bg-sky-400/25 dark:bg-cyan-500/20 blur-[130px] rounded-full" />
         <div className="absolute bottom-10 right-10 w-100 h-100 bg-purple-500/20 dark:bg-indigo-600/20 blur-[110px] rounded-full pointer-events-none" />
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#38bdf818_1px,transparent_1px),linear-gradient(to_bottom,#38bdf818_1px,transparent_1px)] bg-size-[3rem_3rem] mask-[radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
       </div>
@@ -187,56 +194,31 @@ export default function GithubContribution({
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 w-full relative z-10">
         {/* SECTION HEADER */}
         <div className="text-center max-w-3xl mx-auto mb-14 lg:mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-200/50 dark:bg-slate-900/50 border border-slate-300/40 dark:border-slate-800/60 backdrop-blur-xl text-sky-600 dark:text-[#38BDF8] text-xs sm:text-sm font-semibold tracking-wider uppercase mb-4 shadow-xs"
-          >
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-200/50 dark:bg-slate-900/50 border border-slate-300/40 dark:border-slate-800/60 backdrop-blur-xl text-sky-600 dark:text-[#38BDF8] text-xs sm:text-sm font-semibold tracking-wider uppercase mb-4 shadow-xs">
             <FaGithub className="w-4 h-4 text-sky-500 dark:text-[#38BDF8] shrink-0" />
             <span>Coding Activity</span>
-          </motion.div>
+          </div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight mb-4 leading-tight text-slate-900 dark:text-white"
-          >
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight mb-4 leading-tight text-slate-900 dark:text-white">
             GitHub{" "}
             <span className="bg-linear-to-r from-sky-400 via-blue-500 to-purple-500 bg-clip-text text-transparent">
               Contributions
             </span>
-          </motion.h2>
+          </h2>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-base sm:text-lg text-slate-600 dark:text-slate-300 font-normal leading-relaxed"
-          >
+          <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 font-normal leading-relaxed">
             My coding activity and continuous learning journey.
-          </motion.p>
+          </p>
         </div>
 
         {/* INTERACTIVE LIQUID GLASS CARD CONTAINER */}
-        <motion.div
-          ref={cardRef}
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="w-full relative"
-        >
+        <div ref={cardRef} className="w-full relative">
           <LiquidGlassCard
             borderRadius="12px"
             blurIntensity="xl"
             glowIntensity="lg"
             shadowIntensity="lg"
-            className="group relative w-full overflow-hidden transition-all duration-500 border-slate-300/40! dark:border-slate-800/60! hover:border-sky-400/60! dark:hover:border-sky-400/40! hover:-translate-y-1.5 shadow-2xl hover:shadow-sky-500/20"
+            className="group relative w-full overflow-hidden transition-all duration-300 ease-out border-slate-300/40! dark:border-slate-800/60! hover:border-sky-400/60! dark:hover:border-sky-400/40! hover:-translate-y-1.5 shadow-2xl hover:shadow-sky-500/20"
           >
             {/* Specular Liquid Light Sweep Overlay on Hover */}
             <div className="absolute inset-0 bg-linear-to-tr from-transparent via-sky-400/15 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none -z-10" />
@@ -269,7 +251,7 @@ export default function GithubContribution({
                     <button
                       type="button"
                       onClick={() => handleThemeChange("green")}
-                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all duration-200 active:scale-[0.94] touch-manipulation cursor-pointer ${
                         colorTheme === "green"
                           ? "bg-emerald-500 text-white shadow-md shadow-emerald-500/20 font-bold"
                           : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
@@ -286,7 +268,7 @@ export default function GithubContribution({
                     <button
                       type="button"
                       onClick={() => handleThemeChange("blue")}
-                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all duration-200 active:scale-[0.94] touch-manipulation cursor-pointer ${
                         colorTheme === "blue"
                           ? "bg-sky-500 text-white shadow-md shadow-sky-500/20 font-bold"
                           : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
@@ -307,7 +289,7 @@ export default function GithubContribution({
                     href={`https://github.com/${username}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-linear-to-r from-sky-500 via-sky-400 to-sky-600 hover:from-sky-400 hover:to-sky-500 border border-sky-300/30 shadow-md shadow-sky-500/25 transition-all active:scale-[0.98] cursor-pointer group/btn"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-linear-to-r from-sky-500 via-sky-400 to-sky-600 hover:from-sky-400 hover:to-sky-500 scale-100 hover:scale-[1.03] active:scale-[0.94] border border-sky-300/30 shadow-md shadow-sky-500/25 will-change-transform transition-[transform,background-color,box-shadow] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] touch-manipulation cursor-pointer group/btn"
                   >
                     <span>View GitHub Profile</span>
                     <ExternalLink className="w-3.5 h-3.5 text-white group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform shrink-0" />
@@ -333,7 +315,7 @@ export default function GithubContribution({
                     <button
                       type="button"
                       onClick={fetchContributionData}
-                      className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-slate-700 transition-all cursor-pointer border border-slate-300/40 dark:border-slate-700/40"
+                      className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-slate-700 scale-100 hover:scale-[1.03] active:scale-[0.94] transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] touch-manipulation cursor-pointer border border-slate-300/40 dark:border-slate-700/40"
                     >
                       <RefreshCw className="w-3.5 h-3.5" />
                       <span>Retry</span>
@@ -366,46 +348,36 @@ export default function GithubContribution({
               </div>
 
               {/* INTERACTIVE TOOLTIP */}
-              <AnimatePresence>
-                {hoveredDay && (
-                  <motion.div
-                    key={hoveredDay.date}
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.95 }}
-                    transition={{
-                      opacity: { duration: 0.1 },
-                      scale: { duration: 0.1 },
-                    }}
-                    style={{
-                      position: "absolute",
-                      left: `${hoveredDay.x}px`,
-                      top: `${hoveredDay.y}px`,
-                      transform: "translate(-50%, -100%)",
-                    }}
-                    className="z-50 pointer-events-none p-3.5 rounded-2xl backdrop-blur-xl bg-slate-900/95 dark:bg-slate-900/95 text-white border border-slate-700/80 shadow-2xl shadow-sky-500/20 min-w-42.5"
-                  >
-                    <p className="text-xs font-bold text-slate-300 border-b border-slate-700/60 pb-1.5 mb-2">
-                      {formatDateString(hoveredDay.date)}
+              {hoveredDay && (
+                <div
+                  style={{
+                    position: "absolute",
+                    left: `${hoveredDay.x}px`,
+                    top: `${hoveredDay.y}px`,
+                    transform: "translate(-50%, -100%)",
+                  }}
+                  className="z-50 pointer-events-none p-3.5 rounded-2xl backdrop-blur-xl bg-slate-900/95 text-white border border-slate-700/80 shadow-2xl shadow-sky-500/20 min-w-42.5 transition-opacity duration-100"
+                >
+                  <p className="text-xs font-bold text-slate-300 border-b border-slate-700/60 pb-1.5 mb-2">
+                    {formatDateString(hoveredDay.date)}
+                  </p>
+                  <div className="space-y-1.5 text-xs font-semibold">
+                    <p className="flex items-center gap-1.5 text-amber-400">
+                      <span>🔥</span>
+                      <span>{hoveredDay.count} Contributions</span>
                     </p>
-                    <div className="space-y-1.5 text-xs font-semibold">
-                      <p className="flex items-center gap-1.5 text-amber-400">
-                        <span>🔥</span>
-                        <span>{hoveredDay.count} Contributions</span>
-                      </p>
-                      <p className="flex items-center gap-1.5 text-sky-400">
-                        <span>💻</span>
-                        <span>
-                          {hoveredDay.commits ?? hoveredDay.count} Commits
-                        </span>
-                      </p>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                    <p className="flex items-center gap-1.5 text-sky-400">
+                      <span>💻</span>
+                      <span>
+                        {hoveredDay.commits ?? hoveredDay.count} Commits
+                      </span>
+                    </p>
+                  </div>
+                </div>
+              )}
             </div>
           </LiquidGlassCard>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
