@@ -12,5 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default function RegisterPage() {
-  return <RegisterPageUI />;
+  const isRegistrationOpen = process.env.ALLOW_REGISTRATION === "true";
+
+  return <RegisterPageUI isRegistrationOpen={isRegistrationOpen} />;
 }

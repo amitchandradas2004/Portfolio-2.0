@@ -8,6 +8,7 @@ import {
   Compass,
   Eye,
   EyeOff,
+  KeyRound,
   LayoutDashboard,
   Loader2,
   Lock,
@@ -16,7 +17,7 @@ import {
   Mail,
   MessageSquare,
   Send,
-  Sparkles,
+  ShieldCheck,
   User,
   UserCheck,
   UserPlus,
@@ -32,7 +33,13 @@ export interface RegisterFormData {
   role: string;
 }
 
-export default function RegisterPageUI() {
+interface RegisterPageUIProps {
+  isRegistrationOpen?: boolean;
+}
+
+export default function RegisterPageUI({
+  isRegistrationOpen = false,
+}: RegisterPageUIProps) {
   const router = useRouter();
   const { data: session, isPending } = useSession();
   const [isSigningOut, setIsSigningOut] = useState(false);
@@ -74,6 +81,11 @@ export default function RegisterPageUI() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!isRegistrationOpen) {
+      setErrorMsg("New account registration is currently paused.");
+      return;
+    }
+
     setErrorMsg(null);
     setSuccessMsg(null);
     setLoading(true);
@@ -143,7 +155,7 @@ export default function RegisterPageUI() {
 
               <div>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-bold uppercase tracking-wider mb-2 backdrop-blur-md">
-                  <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                  <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
                   <span>Already Signed In</span>
                 </span>
                 <h1 className="text-2xl font-black text-slate-900 dark:text-white mt-1">
@@ -193,8 +205,77 @@ export default function RegisterPageUI() {
                   ) : (
                     <LogOut className="w-4 h-4 shrink-0" />
                   )}
-                  <span>Sign Out to Register New Account</span>
+                  <span>Sign Out to Switch Accounts</span>
                 </button>
+              </div>
+            </div>
+          </LiquidGlassCard>
+        </div>
+      </main>
+    );
+  }
+
+  if (!isRegistrationOpen) {
+    return (
+      <main className="min-h-screen relative flex flex-col items-center justify-center pt-24 sm:pt-32 pb-16 px-4 sm:px-6 lg:px-8 bg-slate-100 dark:bg-[#020617] text-[#0F172A] dark:text-[#F8FAFC] overflow-hidden transition-colors duration-300 w-full">
+        {/* Background Ambient Glows (Static for GPU performance) */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden -z-10">
+          <div className="absolute top-10 left-1/4 w-87.5 sm:w-125 h-87.5 sm:h-125 bg-sky-400/35 dark:bg-cyan-500/30 blur-[90px] rounded-full" />
+          <div className="absolute bottom-10 right-1/4 w-100 sm:w-137.5 h-100 sm:h-137.5 bg-purple-500/30 dark:bg-indigo-600/30 blur-[100px] rounded-full" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,#38bdf818_1px,transparent_1px),linear-gradient(to_bottom,#38bdf818_1px,transparent_1px)] bg-size-[3rem_3rem] mask-[radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
+        </div>
+
+        <div className="w-full max-w-xl relative z-10 mt-2 sm:mt-4">
+          <LiquidGlassCard
+            borderRadius="16px"
+            blurIntensity="xl"
+            glowIntensity="lg"
+            shadowIntensity="lg"
+            className="w-full relative overflow-hidden group border-white/60! dark:border-white/10!"
+          >
+            <div className="p-6 sm:p-8 md:p-10 text-center space-y-6 relative z-10">
+              <div className="inline-flex items-center justify-center w-16 h-16 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-400/30 backdrop-blur-md mx-auto shadow-sm">
+                <Lock className="w-8 h-8 shrink-0" />
+              </div>
+
+              <div>
+                <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white">
+                  Registration Paused
+                </h1>
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2">
+                  New account sign-ups are temporarily closed. If you already
+                  have an account or want to explore the dashboard, use the
+                  options below.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                <Link
+                  href="/login"
+                  className="w-full py-3.5 px-6 rounded-full bg-linear-to-r from-sky-500 via-sky-400 to-sky-600 hover:from-sky-400 hover:to-sky-500 text-white font-bold text-sm shadow-lg shadow-sky-500/25 hover:shadow-sky-500/40 scale-100 hover:scale-[1.03] active:scale-[0.94] will-change-transform transition-[transform,background-color,box-shadow] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] flex items-center justify-center gap-2 border border-sky-300/30 touch-manipulation"
+                >
+                  <LogIn className="w-4 h-4 shrink-0" />
+                  <span>Sign In</span>
+                </Link>
+
+                <button
+                  type="button"
+                  onClick={() => router.push("/login?demo=true")}
+                  className="w-full py-3.5 px-6 rounded-full bg-white/40 dark:bg-slate-800/40 hover:bg-white/70 dark:hover:bg-slate-700/60 text-slate-800 dark:text-slate-200 text-sm font-semibold border border-white/60 dark:border-slate-700/50 hover:border-sky-400/50 backdrop-blur-md shadow-xs scale-100 hover:scale-[1.03] active:scale-[0.94] will-change-transform transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] flex items-center justify-center gap-2 touch-manipulation cursor-pointer"
+                >
+                  <Compass className="w-4 h-4 text-sky-500 shrink-0" />
+                  <span>Demo Login</span>
+                </button>
+              </div>
+
+              <div className="pt-4 border-t border-white/60 dark:border-white/10">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-slate-700 dark:text-slate-300 bg-white/40 dark:bg-slate-800/40 border border-white/60 dark:border-slate-700/40 hover:border-sky-400/50 backdrop-blur-md scale-100 hover:scale-[1.03] active:scale-[0.94] will-change-transform transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] touch-manipulation"
+                >
+                  <MessageSquare className="w-3.5 h-3.5 text-sky-500 shrink-0" />
+                  <span>Contact Support</span>
+                </Link>
               </div>
             </div>
           </LiquidGlassCard>
@@ -223,7 +304,7 @@ export default function RegisterPageUI() {
           <div className="p-6 sm:p-8 md:p-10 relative z-10">
             <div className="text-center mb-8">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/40 dark:bg-slate-900/50 border border-white/60 dark:border-white/10 backdrop-blur-xl text-sky-600 dark:text-[#38BDF8] text-xs font-semibold tracking-wider uppercase mb-3 shadow-sm">
-                <Sparkles className="w-3.5 h-3.5 text-sky-500 shrink-0" />
+                <KeyRound className="w-3.5 h-3.5 text-sky-500 shrink-0" />
                 <span>Portfolio Access</span>
               </div>
 
