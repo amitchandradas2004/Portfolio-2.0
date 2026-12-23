@@ -37,8 +37,8 @@ const contactInfoList: ContactInfo[] = [
   {
     id: "phone",
     title: "Phone / WhatsApp",
-    value: "+8801326107950",
-    link: "https://wa.me/8801326107950",
+    value: "+8801516-531981",
+    link: "https://wa.me/8801516531981",
     icon: <Phone className="w-5 h-5 text-purple-500" />,
   },
   {
@@ -177,9 +177,8 @@ export default function Contact() {
             {/* Contact Info Cards */}
             <div className="space-y-4">
               {contactInfoList.map((item) => {
-                const cardClassName = `group relative p-5 sm:p-6 rounded-xl overflow-hidden backdrop-blur-2xl bg-white/40 dark:bg-slate-900/40 border border-white/60 dark:border-white/10 hover:border-sky-400/60 dark:hover:border-sky-400/50 hover:-translate-y-1 hover:scale-[1.01] shadow-[0_8px_32px_0_rgb(31_38_135/0.15)] dark:shadow-[0_8px_32px_0_rgb(0_0_0/0.5)] hover:shadow-[0_12px_40px_0_rgb(56_189_248/0.25)] transition-all duration-300 ease-out flex items-center gap-4 ${
-                  item.link ? "active:scale-[0.99] cursor-pointer" : ""
-                }`;
+                const cardClassName = `group relative p-5 sm:p-6 rounded-xl overflow-hidden backdrop-blur-2xl bg-white/40 dark:bg-slate-900/40 border border-white/60 dark:border-white/10 hover:border-sky-400/60 dark:hover:border-sky-400/50 hover:-translate-y-1 hover:scale-[1.01] shadow-[0_8px_32px_0_rgb(31_38_135/0.15)] dark:shadow-[0_8px_32px_0_rgb(0_0_0/0.5)] hover:shadow-[0_12px_40px_0_rgb(56_189_248/0.25)] transition-all duration-300 ease-out flex items-center gap-4 ${item.link ? "active:scale-[0.99] cursor-pointer" : ""
+                  }`;
 
                 const cardContent = (
                   <>
@@ -384,13 +383,12 @@ export default function Contact() {
 
                         {/* Live Character Counter */}
                         <span
-                          className={`text-xs font-semibold transition-colors duration-200 ${
-                            formData.message.length === 0
-                              ? "text-slate-400 dark:text-slate-500"
-                              : formData.message.length < 10
-                                ? "text-red-600 dark:text-red-400"
-                                : "text-emerald-600 dark:text-emerald-400"
-                          }`}
+                          className={`text-xs font-semibold transition-colors duration-200 ${formData.message.length === 0
+                            ? "text-slate-400 dark:text-slate-500"
+                            : formData.message.length < 10
+                              ? "text-red-600 dark:text-red-400"
+                              : "text-emerald-600 dark:text-emerald-400"
+                            }`}
                         >
                           {formData.message.length} chars
                           {formData.message.length > 0 &&
@@ -412,12 +410,11 @@ export default function Contact() {
                           value={formData.message}
                           onChange={handleChange}
                           placeholder="Tell me about your project or requirements..."
-                          className={`w-full p-4 rounded-xl text-sm bg-white/70 dark:bg-slate-900/80 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 backdrop-blur-xl border transition-all duration-200 resize-none shadow-xs focus:outline-none focus:ring-2 ${
-                            formData.message.length > 0 &&
+                          className={`w-full p-4 rounded-xl text-sm bg-white/70 dark:bg-slate-900/80 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 backdrop-blur-xl border transition-all duration-200 resize-none shadow-xs focus:outline-none focus:ring-2 ${formData.message.length > 0 &&
                             formData.message.length < 10
-                              ? "border-red-400/80 dark:border-red-500/80 focus:ring-red-400/30 focus:border-red-500"
-                              : "border-slate-300/70 dark:border-slate-600/80 focus:ring-sky-400/30 dark:focus:ring-sky-500/30 focus:border-sky-500/80 dark:focus:border-sky-400/80"
-                          }`}
+                            ? "border-red-400/80 dark:border-red-500/80 focus:ring-red-400/30 focus:border-red-500"
+                            : "border-slate-300/70 dark:border-slate-600/80 focus:ring-sky-400/30 dark:focus:ring-sky-500/30 focus:border-sky-500/80 dark:focus:border-sky-400/80"
+                            }`}
                         />
                       </div>
 
