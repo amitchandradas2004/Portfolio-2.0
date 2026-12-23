@@ -4,11 +4,12 @@ import { MongoClient } from "mongodb";
 
 const client = new MongoClient(process.env.MONGODB_URI as string);
 const db = client.db(process.env.DB_NAME as string);
+const isRegistrationOpen = process.env.ALLOW_REGISTRATION === "true";
 
 export const auth = betterAuth({
     database: mongodbAdapter(db, {
         // Optional: if you don't provide a client, database transactions won't be enabled.
-        client
+        client,
     }),
     user: {
         additionalFields: {
@@ -22,6 +23,7 @@ export const auth = betterAuth({
     },
     emailAndPassword: {
         enabled: true,
-        autoSignIn: false
+        autoSignIn: false,
+        disableSignUp: !isRegistrationOpen,
     },
 });
